@@ -58,6 +58,12 @@ class SubscriptionService:
         records = self.subscription_repo.get_by_member_id(member_id)
         return [SubscriptionResponse.model_validate(r) for r in records]
 
+    def list_all_subscriptions(self) -> List[SubscriptionResponse]:
+        """Retrieve all subscriptions in the system."""
+        records = self.subscription_repo.list_all()
+        return [SubscriptionResponse.model_validate(r) for r in records]
+
+
     def get_subscription_by_id(self, subscription_id: UUID) -> SubscriptionResponse:
         """Retrieve a single subscription by ID."""
         record = self.subscription_repo.get_by_id(subscription_id)

@@ -31,6 +31,21 @@ def create_subscription(
 
 
 @router.get(
+    "",
+    response_model=List[SubscriptionResponse],
+    status_code=status.HTTP_200_OK,
+    summary="List All Subscriptions",
+    description="Retrieve all subscriptions across members.",
+)
+def list_subscriptions(
+    subscription_service: SubscriptionService = Depends(get_subscription_service),
+) -> List[SubscriptionResponse]:
+    """Retrieve all subscriptions."""
+    return subscription_service.list_all_subscriptions()
+
+
+
+@router.get(
     "/member/{member_id}",
     response_model=List[SubscriptionResponse],
     status_code=status.HTTP_200_OK,
